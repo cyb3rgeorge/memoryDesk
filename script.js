@@ -7,13 +7,24 @@ let y = 0;
 
 
 document.onkeydown = function (event) {
-    if (!event.key.includes("Arrow")) return;
+    const key = event.key.toLowerCase();
+
+    if (key === "arrowup" || key === "w") y -= 10;
+    else if (key === "arrowdown" || key === "s") y += 10;
+    else if (key === "arrowleft" || key === "a") x -= 10;
+    else if (key === "arrowright" || key === "d") x += 10;
+    else return;
 
 
     if (event.key === "ArrowUp") y -= 10;
     if (event.key === "ArrowDown") y += 10;
     if (event.key === "ArrowLeft") x -= 10;
     if (event.key === "ArrowRight") x += 10;
+
+    if (event.key === "W") y -= 10;
+    if (event.key === "A") y += 10;
+    if (event.key === "S") x -= 10;
+    if (event.key === "D") x += 10;
 
 
     if (x < 0) x = 0;
