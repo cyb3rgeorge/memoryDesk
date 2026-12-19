@@ -1,11 +1,48 @@
+.bellefair-regular {
+  font-family: "Bellefair", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 body {
     margin: 0;
-    min-height: 100vh;
+    background-color: #12304a;
+    color: white;
+    font-family: "Bellefair", serif;
+    padding: 16px;
+}
+
+button {
+    font-family: "Bellefair", serif;
+    top: 32px; 
+    right: 32px; 
+    position: absolute;
+    border-image: repeating-linear-gradient(45deg, #c0392b 0 8px, #ffffff 8px 16px) 4;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.content {
+    color: black;
+    min-height: 80vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f58cbb;
     overflow: hidden;
+    background-color: #12304a;
+    background-image: radial-gradient(circle, white 2px, transparent 3px), radial-gradient(circle, white 1px, transparent 2px);
+    background-size: 90px 90px, 50px 50px;
+    animation: snow 12s linear infinite;
+}
+
+@keyframes snow {
+    to {
+        background-position: 0 90px, 25px 85px;
+    }
 }
 
 .stage {
@@ -18,20 +55,24 @@ body {
     position: relative;
     width: 700px;
     height: 400px;
-    border: 4px solid black;
     /* border-radius: 32px; */
     background: #eeeeee;
     z-index: 1;
+    border: 4px solid;
+    border-image: repeating-linear-gradient(45deg, #c0392b 0 8px, #ffffff 8px 16px) 4;
 }
 
 .drawer {
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    padding: 12px;
     position: absolute;
     box-sizing: border-box;
     width: 300px;
     height: 150px;
-    border: 3px solid green;
+    border: 3px solid;
     background: #cccccc;
     z-index: 0;
+    border-image: repeating-linear-gradient(45deg, #c0392b 0 8px, #ffffff 8px 16px) 4;
 }
 
 .object {
@@ -39,18 +80,27 @@ body {
     width: 80px;
     height: 80px;
     background-image: url("candy.png");
-    background-size: 25px;
+    background-size: auto 50px;
     background-repeat: no-repeat;
     background-position: center;
     transition: background-size 0.3s;
 }
 
+
 .object.big {
-    background-size: 80px;
+    background-size: auto 100px;
 }
 
 
 /* Drawers */
+.drawer img {
+    max-width: 100%;
+}
+
+.drawer iframe {
+    border: 0;
+}
+
 .stage,
 .drawer {
     transition: transform 0.6s;
@@ -66,12 +116,12 @@ body {
     top: 8px;
     left: 50%;
     width: 460px;
-    height: 180px;
+    height: 240px;
     margin-left: -230px;
 }
 
 .stage.open-website {
-    transform: translateY(100px);
+    transform: translateY(240px);
     transition: transform 0.6s 0.4s;
 }
 
@@ -115,7 +165,7 @@ body {
     top: 50%;
     left: 50%;
     width: 460px;
-    height: 180px;
+    height: 340px;
     margin: -150px 0 0 -210px;
     transform: scale(0);
 }
@@ -140,7 +190,7 @@ body {
     top: 50%;
     right: 8px;
     width: 320px;
-    height: 300px;
+    height: 320px;
     margin-top: -150px;
 }
 
@@ -163,9 +213,13 @@ body {
 #song-drawer {
     bottom: 8px;
     left: 50%;
-    width: 460px;
+    width: 566px;
     height: 180px;
-    margin-left: -230px;
+    margin-left: -283px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .stage.open-song {
@@ -189,8 +243,13 @@ body {
     border: 10px solid rgb(92, 82, 82);
     box-sizing: border-box;
     background-color: rgba(173, 216, 230, 0.35);
-    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     z-index: 10;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.4s;
+}
+
+.stage[class*="open-"] .magnifying-glass {
+    box-shadow: none;
 }
 
 .magnifying-glass::after {
@@ -202,6 +261,6 @@ body {
     left: 69px;
     width: 12px;
     height: 55px;
-    background: rgb(77, 39, 4);
+    background: repeating-linear-gradient(45deg, #c0392b 0 6px, #ffffff 6px 12px);
     border-radius: 6px;
 }
