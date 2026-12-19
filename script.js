@@ -16,11 +16,6 @@ document.onkeydown = function (event) {
     else return;
 
 
-    if (event.key === "ArrowUp") y -= 10;
-    if (event.key === "ArrowDown") y += 10;
-    if (event.key === "ArrowLeft") x -= 10;
-    if (event.key === "ArrowRight") x += 10;
-
     if (event.key === "W") y -= 10;
     if (event.key === "A") y += 10;
     if (event.key === "S") x -= 10;
